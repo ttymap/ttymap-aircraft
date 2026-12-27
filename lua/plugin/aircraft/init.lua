@@ -319,6 +319,7 @@ local M = {}
 function M.setup(opts)
     opensky.configure(options.merge(DEFAULTS, opts))
     ttymap.register_palette_command({
+        id = "aircraft",
         label = "Toggle aircraft",
         invoke = toggle,
     })

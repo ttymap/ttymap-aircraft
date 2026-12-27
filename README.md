@@ -10,6 +10,13 @@ marker with its callsign, in its own color (`aircraft` in ttymap's
 A window lists them with altitude, speed and climb; `C-n` / `C-p`
 select and the map follows, Enter centers it. Run it again to stop.
 
+It has no key of its own. To toggle it with one, bind a key to its id,
+`aircraft`, in your `init.lua`:
+
+```lua
+ttymap.keymap.set("aircraft", "p")
+```
+
 ![Aircraft over Tokyo Bay, with the list](assets/aircraft.png)
 
 In the 3D view each one in the air is a model airliner at its altitude,

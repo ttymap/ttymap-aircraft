@@ -149,4 +149,15 @@ describe("aircraft", function()
         t.keys("\\")
         assert(not open(), "closed, not hidden")
     end)
+
+    it("toggles on the key ttymap.keymap.set binds to aircraft", function()
+        ttymap.keymap.set("aircraft", "F")
+        require("plugin.aircraft").setup {}
+        t.http("opensky-network.org", '{"time":0,"states":[]}')
+        local function open() return t.screen():find("fetching OpenSky", 1, true) ~= nil end
+        t.keys("F")
+        assert(open(), "opened")
+        t.keys(":", "Toggle aircraft", "Enter")
+        assert(not open(), "closed")
+    end)
 end)
